@@ -1,0 +1,19 @@
+# MATLAB editor and temporary files
+*.asv
+*.m~
+*.autosave
+*.bak
+
+# Simulink cache and generated files
+*.slxc
+slprj/
+sccprj/
+codegen/
+
+# MATLAB generated binaries
+*.mex*
+*.p
+
+# editor-related
+.vscode/
+.cursor/

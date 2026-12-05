@@ -1,0 +1,12 @@
+# Automatically detect text files
+* text=auto
+
+# Simulink models
+*.slx binary
+
+# MATLAB binary data, if used
+*.mat binary
+
+# Documentation and presentation files
+*.pdf binary
+*.pptx binary
