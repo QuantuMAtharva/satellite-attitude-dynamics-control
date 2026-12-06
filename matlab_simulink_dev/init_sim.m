@@ -21,6 +21,23 @@ euler_final = deg2rad(euler_final_deg);
 % scalar-first quaternion [q0; q1; q2; q3]
 q_initial = [1;0;0;0];
 
+% desired quaternion
+phi   = deg2rad(35);
+theta = deg2rad(-30);
+psi   = deg2rad(45);
+
+q_ref = [
+    cos(phi/2)*cos(theta/2)*cos(psi/2) + sin(phi/2)*sin(theta/2)*sin(psi/2);
+
+    sin(phi/2)*cos(theta/2)*cos(psi/2) - cos(phi/2)*sin(theta/2)*sin(psi/2);
+
+    cos(phi/2)*sin(theta/2)*cos(psi/2) + sin(phi/2)*cos(theta/2)*sin(psi/2);
+
+    cos(phi/2)*cos(theta/2)*sin(psi/2) - sin(phi/2)*sin(theta/2)*cos(psi/2)
+    ];
+
+q_ref = q_ref/norm(q_ref);
+
 % 3. initial and desired body rates
 omega_initial_deg_s = [0.30; -0.20; 0.25];
 omega_final_deg_s = [0;0;0];
@@ -86,4 +103,4 @@ t_slew_max = 90; % max duration (s) allowed for slew + achieving performance tar
 t_sim = 300; % specified simulation duration of 300 sec
 t_hold = 5700; % one-orbit hold duration (s) after the initial 300 sec sim
 
-t_sim_total = t_slew_max + t_hold;
+t_sim_total = t_sim + t_hold;
