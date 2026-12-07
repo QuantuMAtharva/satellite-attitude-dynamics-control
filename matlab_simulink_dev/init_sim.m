@@ -104,3 +104,34 @@ t_sim = 300; % specified simulation duration of 300 sec
 t_hold = 5700; % one-orbit hold duration (s) after the initial 300 sec sim
 
 t_sim_total = t_sim + t_hold;
+
+
+% Modern Controller -- LQR
+% % State:
+% x = [q_error_vector; omega_B]
+
+% Linearized continuous-time dynamics
+% q_error_vector_dot = -0.5*omega_B
+% omega_dot = inv(I_B)*T_desired
+
+Ac = [zeros(3), -0.5*eye(3);
+    zeros(3),  zeros(3)];
+
+Bc = [zeros(3);
+    I_B\eye(3)];
+
+% Exact discretization for this linear model
+Ad = [eye(3), -0.5*Ts_control*eye(3);
+    zeros(3), eye(3)];
+
+Bd = [-0.25*Ts_control^2*(I_B\eye(3));
+    Ts_control*(I_B\eye(3))];
+
+% Initial LQR weighting matrices
+% Q_LQR = diag([4000 4000 4000 100 100 100]); % converges in 103 sec
+% Q_LQR = diag([8000 8000 8000 100 100 100]); % converges in 92 sec
+Q_LQR = diag([12000 12000 12000 100 100 100]);
+R_LQR = 1e5*eye(3);
+
+% Discrete-time LQR gain
+K_LQR = dlqr(Ad, Bd, Q_LQR, R_LQR);
