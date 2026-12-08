@@ -10,8 +10,8 @@ cfg.switchBlock = 'sim_model/Controller_Switch'; % for switching b/w PD and LQR
 cfg.outputRoot = fullfile(pwd,'sim_results'); % output directory
 cfg.runControllers = {'PD','LQR'};
 cfg.runNominalHold = true; % Nominal: t_sim (300 s) plus one-orbit hold t_hold (5700 s).
-cfg.runAllCaseB = false; % run sim for 4 wheels failed (turn-by-turn) at t=0, each run 300 s.
-cfg.runCaseC = false; % Case C: Wheel 1: fails at 20 s, detected at 22 s.
+cfg.runAllCaseB = true; % run sim for 4 wheels failed (turn-by-turn) at t=0, each run 300 s.
+cfg.runCaseC = true; % Case C: Wheel 1: fails at 20 s, detected at 22 s.
 cfg.makeFigures = true;
 cfg.saveSimulationOutputs = true; % raw logs for later re-analysis.
 
