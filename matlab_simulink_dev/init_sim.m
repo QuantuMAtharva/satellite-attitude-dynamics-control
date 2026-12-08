@@ -135,3 +135,19 @@ R_LQR = 1e5*eye(3);
 
 % Discrete-time LQR gain
 K_LQR = dlqr(Ad, Bd, Q_LQR, R_LQR);
+
+% Wheel failure scenarios
+% 0 = nominal, no failure
+% 1 = wheel 1 failed
+% 2 = wheel 2 failed
+% 3 = wheel 3 failed
+% 4 = wheel 4 failed
+failed_wheel = 0;
+% t_fail = 0 --> failed before slew
+t_fail = 0;
+t_detect = 0;
+% before slew metrics via PD control:
+% wheel 1 failed --> 97.9s settling time [worst]
+% wheel 2 failed --> 86.9s settling time
+% wheel 3 failed --> 87.6s settling time
+% wheel 4 failed --> 96.7s settling time
